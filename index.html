@@ -98,13 +98,35 @@
         flex-grow: 1;
       }
       .assamese-grid {
-        display: grid;
-        grid-template-columns: 1fr 1.2fr 1fr;
-        column-gap: 5px;
-        row-gap: 8px;
-        align-items: baseline;
-        margin-bottom: 10px;
-      }
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.assamese-row {
+  display: grid;
+  align-items: baseline;
+  min-height: 20px;
+}
+
+.assamese-row.single {
+  grid-template-columns: 260px 1fr;
+}
+
+.assamese-row.double {
+  grid-template-columns: 100px 220px 100px 1fr;
+  column-gap: 8px;
+}
+      .assamese-row.triple {
+  grid-template-columns: 100px 160px 1fr;
+  column-gap: 8px;
+}
+
+.assamese-row .value {
+  font-weight: bold;
+  text-transform: uppercase;
+}
       .assamese-grid .value {
         font-weight: bold;
         text-transform: uppercase;
@@ -336,83 +358,43 @@
         </div>
 
         <div class="middle-section">
-          <div class="assamese-grid">
-            <div>ইয়াৰ দ্বাৰা প্রমানিত কৰা হ'ল যে</div>
-            <div style="text-align: center">
-              <span
-                class="editable value"
-                data-field="name"
-                contenteditable="true"
-                >SUMIT KUMAR</span
-              >
-            </div>
-  
-<br>
-            <div>
-              পিতা:
-              <span
-                class="editable value"
-                data-field="father"
-                contenteditable="true"
-                >KUSHAL PAL SINGH</span
-              >
-            </div>
-            <br>
-            <div style="text-align: center">
-              গাঁও / নগৰ :
-              <span
-                class="editable value"
-                data-field="village"
-                contenteditable="true"
-                >NALANIHULA GAON</span
-              >
-            </div>
-            <div style="text-align: right">
-              (পোঃ তঃ)
-              <span
-                class="editable value"
-                data-field="mouza"
-                contenteditable="true"
-                >RANGAGORA S.O</span
-              >
-            </div>
-<br>
-            <div>
-              আকৰ্ষি চকী :
-              <span
-                class="editable value"
-                data-field="circle"
-                contenteditable="true"
-                >TINSUKIA</span
-              >
-            </div>
-            <div style="text-align: center">
-              জিলা :
-              <span
-                class="editable value"
-                data-field="district"
-                contenteditable="true"
-                >TINSUKIA</span
-              >
-            </div>
-            <div></div>
-<br>
-            <div>অসম ৰাজ্যৰ,</div>
-            <div style="text-align: center">
-              <span
-                class="editable value"
-                data-field="caste"
-                contenteditable="true"
-                >GOWALA</span
-              >
-            </div>
-            <div style="text-align: right">জনজাতি লোক হয়, যি Constitution (Scheduled</div>
-          </div>
-<br>
-          <br>
-          <div class="assamese-line">
-         Tribes) Order, 1950 তথা পৰবৰ্তী সময়ত কৰা সংশোধন সমূহৰ দ্বাৰা অনুসূচিত জনজাতি (ভৈয়াম) হিচাপে স্বীকৃত।
-          </div>
+        <div class="assamese-grid">
+
+  <div class="assamese-row single">
+    <div>ইয়াৰ দ্বাৰা প্রমানিত কৰা হ'ল যে</div>
+    <span class="editable value" data-field="name" contenteditable="true">SUMIT KUMAR</span>
+  </div>
+
+  <div class="assamese-row single">
+    <div>পিতা</div>
+    <span class="editable value" data-field="father" contenteditable="true">KUSHAL PAL SINGH</span>
+  </div>
+
+  <div class="assamese-row double">
+    <div>গাঁও / নগৰ :</div>
+    <span class="editable value" data-field="village" contenteditable="true">NALANIHULA GAON</span>
+    <div>(পোঃ তঃ)</div>
+    <span class="editable value" data-field="mouza" contenteditable="true">RANGAGORA S.O</span>
+  </div>
+
+  <div class="assamese-row double">
+    <div>আকৰ্ষি চকী :</div>
+    <span class="editable value" data-field="circle" contenteditable="true">TINSUKIA</span>
+    <div>জিলা :</div>
+    <span class="editable value" data-field="district" contenteditable="true">TINSUKIA</span>
+  </div>
+
+  <div class="assamese-row triple">
+    <div>অসম ৰাজ্যৰ,</div>
+    <span class="editable value" data-field="caste" contenteditable="true">GOWALA</span>
+    <div>জনজাতি লোক হয়, যি Constitution (Scheduled</div>
+  </div>
+
+</div>
+
+<div class="assamese-line">
+  Tribes) Order, 1950 তথা পৰবৰ্তী সময়ত কৰা সংশোধন সমূহৰ দ্বাৰা অনুসূচিত জনজাতি (ভৈয়াম) হিচাপে স্বীকৃত।
+</div>
 
           <div class="eng-para">
             This is to certify that
