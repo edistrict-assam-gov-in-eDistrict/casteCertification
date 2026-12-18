@@ -728,16 +728,28 @@
         }
       });
 
-      document.getElementById("photoInput").onchange = function (e) {
-        const reader = new FileReader();
-        reader.onload = function (event) {
-          const img = document.getElementById("photoImg");
-          img.src = event.target.result;
-          img.style.display = "block";
-          document.getElementById("photoText").style.display = "none";
-        };
-        reader.readAsDataURL(e.target.files[0]);
-      };
+     
+document.getElementById("photoInput").onchange = function (e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function (event) {
+    const img = document.getElementById("photoImg");
+    img.src = event.target.result;
+    img.style.display = "block";
+    document.getElementById("photoText").style.display = "none";
+
+    const photoUrl = document.querySelector('[data-field="photoUrl"]');
+    photoUrl.innerText =
+  "https://edistrict-assam-gov-in-eDistrict.github.io/casteCertification/" +
+  encodeURIComponent(file.name);
+
+    generateQR();
+  };
+  reader.readAsDataURL(file);
+};
+
 
       async function savePDF() {
         const { jsPDF } = window.jspdf;
