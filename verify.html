@@ -84,23 +84,16 @@
         if (params.has("pu")) params.set("photoUrl", params.get("pu"));
 
         if (!params.has("read")) params.set("read", "1");
+function resizeFrame() {
+  if (window.innerWidth <= 767) {
+    const certificateWidth = frame.clientWidth - 20;
+    const certificateHeight = certificateWidth * (297 / 210);
 
-        function resizeFrame() {
-          try {
-            const doc = frame.contentDocument;
-
-            if (doc) {
-              const height = Math.max(
-                doc.documentElement.scrollHeight,
-                doc.body ? doc.body.scrollHeight : 0
-              );
-
-              frame.style.height = height + "px";
-            }
-          } catch (error) {
-            frame.style.height = "100vh";
-          }
-        }
+    frame.style.height = certificateHeight + 20 + "px";
+  } else {
+    frame.style.height = "100vh";
+  }
+}
 
         frame.addEventListener("load", function () {
           resizeFrame();
