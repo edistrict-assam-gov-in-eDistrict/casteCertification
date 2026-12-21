@@ -235,8 +235,6 @@
 }
 .sig-container {
   position: relative;
-  display: block;
-  min-height: 140px;
 }
 
 .sig-container .text-side {
@@ -245,11 +243,12 @@
 }
 
 .sig-container #sigStatusImg {
-  position: static;
-  display: block;
-  margin: 8px 0 0 auto;
+  position: absolute;
+  top: 15px;
+  right: 1px;
   width: 50px;
   height: auto;
+  z-index: 1;
 }
       .sig-container #sigStatusImg[src$="question.jpg"] {
   position: static;
