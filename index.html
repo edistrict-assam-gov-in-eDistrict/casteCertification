@@ -299,11 +299,13 @@
   .viewer-body {
     display: flex;
     justify-content: center;
+    width: 100%;
     padding: 10px 0;
-    overflow: hidden;
+    overflow: visible;
   }
 
   #certificate {
+    flex-shrink: 0;
     transform-origin: top center;
   }
 }
@@ -824,14 +826,20 @@ document.getElementById("photoInput").onchange = function (e) {
       
 function resizeCertificateForMobile() {
   const certificate = document.getElementById("certificate");
-  if (!certificate) return;
+  const viewer = document.querySelector(".viewer-body");
+
+  if (!certificate || !viewer) return;
 
   if (window.innerWidth <= 767) {
     const scale = (window.innerWidth - 20) / certificate.offsetWidth;
 
     certificate.style.transform = `scale(${scale})`;
+
+    const scaledHeight = certificate.scrollHeight * scale;
+
     certificate.style.marginBottom =
-      `-${certificate.offsetHeight * (1 - scale)}px`;
+      `${scaledHeight - certificate.offsetHeight}px`;
+
   } else {
     certificate.style.transform = "";
     certificate.style.marginBottom = "";
