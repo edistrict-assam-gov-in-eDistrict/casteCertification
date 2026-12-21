@@ -1,35 +1,62 @@
+```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Certificate Verification</title>
+
     <style>
       html,
       body {
         margin: 0;
         padding: 0;
-        height: 100%;
+        min-height: 100%;
+        width: 100%;
         background: #f1f1f6;
+        overflow-x: hidden;
       }
+
       .frame {
         width: 100%;
-        height: 100%;
+        min-height: 100vh;
+        height: 100vh;
         border: none;
         display: block;
         background: #f1f1f6;
       }
+
+      @media screen and (max-width: 767px) {
+        html,
+        body {
+          width: 100%;
+          overflow-x: hidden;
+        }
+
+        .frame {
+          width: 100%;
+          border: none;
+        }
+      }
     </style>
   </head>
+
   <body>
     <iframe id="certFrame" class="frame" title="Certificate"></iframe>
+
     <script>
       (function () {
+        const frame = document.getElementById("certFrame");
         const params = new URLSearchParams(window.location.search);
-        const hash = window.location.hash ? window.location.hash.slice(1) : "";
+        const hash = window.location.hash
+          ? window.location.hash.slice(1)
+          : "";
 
         if (hash) {
-          const parts = hash.split("~").map((v) => decodeURIComponent(v || ""));
+          const parts = hash
+            .split("~")
+            .map((v) => decodeURIComponent(v || ""));
+
           if (parts.length >= 1) params.set("certNo", parts[0] || "");
           if (parts.length >= 2) params.set("appNo", parts[1] || "");
           if (parts.length >= 3) params.set("date", parts[2] || "");
@@ -38,10 +65,11 @@
           if (parts.length >= 6) params.set("village", parts[5] || "");
           if (parts.length >= 7) params.set("mouza", parts[6] || "");
           if (parts.length >= 8) params.set("circle", parts[7] || "");
-       if (parts.length >= 9) params.set("district", parts[8] || "");
-if (parts.length >= 10) params.set("headerDistrict", parts[9] || ""); // 👈 ADD THIS
-if (parts.length >= 11) params.set("caste", parts[10] || "");
-if (parts.length >= 12) params.set("photoUrl", parts[11] || "");
+          if (parts.length >= 9) params.set("district", parts[8] || "");
+          if (parts.length >= 10)
+            params.set("headerDistrict", parts[9] || "");
+          if (parts.length >= 11) params.set("caste", parts[10] || "");
+          if (parts.length >= 12) params.set("photoUrl", parts[11] || "");
         }
 
         if (params.has("n")) params.set("name", params.get("n"));
@@ -58,9 +86,37 @@ if (parts.length >= 12) params.set("photoUrl", parts[11] || "");
 
         if (!params.has("read")) params.set("read", "1");
 
-        const src = "index.html?" + params.toString();
-        document.getElementById("certFrame").src = src;
+        function resizeFrame() {
+          try {
+            const doc = frame.contentDocument;
+
+            if (doc) {
+              const height = Math.max(
+                doc.documentElement.scrollHeight,
+                doc.body ? doc.body.scrollHeight : 0
+              );
+
+              frame.style.height = height + "px";
+            }
+          } catch (error) {
+            frame.style.height = "100vh";
+          }
+        }
+
+        frame.addEventListener("load", function () {
+          resizeFrame();
+
+          setTimeout(resizeFrame, 300);
+          setTimeout(resizeFrame, 1000);
+        });
+
+        window.addEventListener("resize", function () {
+          resizeFrame();
+        });
+
+        frame.src = "index.html?" + params.toString();
       })();
     </script>
   </body>
 </html>
+```
