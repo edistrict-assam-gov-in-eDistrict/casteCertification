@@ -287,6 +287,27 @@
         display: none !important;
       }
 
+@media screen and (max-width: 767px) {
+  html,
+  body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  .viewer-body {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+    overflow: hidden;
+  }
+
+  #certificate {
+    transform-origin: top center;
+  }
+}
+
       @media print {
         @page {
           size: A4;
@@ -800,6 +821,27 @@ document.getElementById("photoInput").onchange = function (e) {
           }
         }
       };
+      
+function resizeCertificateForMobile() {
+  const certificate = document.getElementById("certificate");
+  if (!certificate) return;
+
+  if (window.innerWidth <= 767) {
+    const scale = (window.innerWidth - 20) / certificate.offsetWidth;
+
+    certificate.style.transform = `scale(${scale})`;
+    certificate.style.marginBottom =
+      `-${certificate.offsetHeight * (1 - scale)}px`;
+  } else {
+    certificate.style.transform = "";
+    certificate.style.marginBottom = "";
+  }
+}
+
+window.addEventListener("load", resizeCertificateForMobile);
+window.addEventListener("resize", resizeCertificateForMobile);
+
     </script>
+    
   </body>
 </html>
