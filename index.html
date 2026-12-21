@@ -181,7 +181,7 @@
   background: #fff;
   font-size: 12px;
   margin-left: 130px;
-  margin-top: 8px;
+  margin-top: 12px;
 }
  #qr-box {
   width: 100px;
@@ -216,25 +216,19 @@
         font-weight: normal;
         padding-bottom: 4px;
       }
- 
-
-.sig-auth-title {
+     .sig-auth-title {
   position: relative;
   top: 6px;
   z-index: 3;
-  font-size: 17px;
-  display: block;
-  margin-bottom: -4px;
-}
-
-  z-index: 3;
-  font-size: 14px;
+  font-size: 11px;
   font-weight: bold;
   display: block;
   margin-bottom: -4px;
 }
 .sig-container {
   position: relative;
+  display: block;
+  min-height: 140px;
 }
 
 .sig-container .text-side {
@@ -244,15 +238,15 @@
 
 .sig-container #sigStatusImg {
   position: absolute;
-  top: 1%;
-  right: 5px;
+  top: 15px;
+  right:3px;
   width: 50px;
   height: auto;
-  z-index: 2;
+  z-index: 1;
+  sigStatusImg
 }
-    
       .sig-valid-text {
-        font-size: 13px;
+        font-size: 10.5px;
         display: block;
         margin-bottom: 2px;
       }
@@ -561,7 +555,7 @@
                       <span class="editable" contenteditable="true"
                         >KRITIKA SARMAH</span
                       ><br />
-                      Date:
+                      <b>তাৰিখ / Date:</b>
                       <span class="editable" contenteditable="true"
                         >18-Dec-2026 15:02:14</span
                       ><br />
@@ -809,7 +803,7 @@ document.getElementById("photoInput").onchange = function (e) {
             el.setAttribute("contenteditable", "false");
           });
           const sigText = document.querySelector(".sig-valid-text");
-          if (sigText) sigText.innerText = "Signature Not Varified ";
+          if (sigText) sigText.innerText = "Signature invalid";
           const sigImg = document.getElementById("sigStatusImg");
           if (sigImg) {
             sigImg.src = "question.jpg";
@@ -847,3 +841,4 @@ window.addEventListener("resize", resizeCertificateForMobile);
     
   </body>
 </html>
+Search chat…
